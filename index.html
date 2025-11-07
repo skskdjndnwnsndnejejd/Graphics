@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎁 OTC - Platforms System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #0f0f0f;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #00b8ff; /* TON-голубой */
+      font-weight: 600;
+      text-shadow: 0 0 10px #00b8ff55;
+    }
+
+    canvas {
+      background: #1b1b1b;
+      border: 2px solid #00b8ff33;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #00b8ff33;
+    }
+
+    .info {
+      margin-top: 20px;
+      text-align: center;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .date {
+      margin-top: 8px;
+      color: #ff4444;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 OTC - Platforms System</h1>
+  <canvas id="chart" width="700" height="400"></canvas>
+
+  <div class="info">
+    <p>1️⃣ Gift Garant — 505,356 пользователей — $1,562,563 оборот</p>
+    <p>2️⃣ Trustov OTC — 203,344 пользователей — $578,334 оборот</p>
+    <p>3️⃣ Nexus Gift — 176,459 пользователей — $378,245 оборот</p>
+    <p>4️⃣ Golos Deals — 26,456 пользователей — $78,567 оборот</p>
+    <p>5️⃣ Gift Castle — 16,757 пользователей — $57,534 оборот</p>
+    <div class="date">Дата: 02.11.2025</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('chart');
+    const ctx = canvas.getContext('2d');
+
+    const data = [57534, 78567, 378245, 578334, 1562563];
+    const labels = ['Gift Castle', 'Golos Deals', 'Nexus Gift', 'Trustov OTC', 'Gift Garant'];
+
+    const maxValue = Math.max(...data);
+    const scale = (canvas.height - 60) / maxValue;
+    const stepX = (canvas.width - 100) / (data.length - 1);
+
+    // Сетка
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 5; i++) {
+      const y = 350 - (i * 60);
+      ctx.beginPath();
+      ctx.moveTo(50, y);
+      ctx.lineTo(650, y);
+      ctx.stroke();
+    }
+
+    // Белая линия
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ff4444';
+    ctx.beginPath();
+
+    data.forEach((value, i) => {
+      const x = 50 + i * stepX;
+      const y = 350 - value * scale;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+      ctx.fillStyle = '#fff';
+      ctx.beginPath();
+      ctx.arc(x, y, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Названия под графиком
+      ctx.fillStyle = '#aaa';
+      ctx.font = '12px Segoe UI';
+      ctx.textAlign = 'center';
+      ctx.fillText(labels[i], x, 380);
+    });
+    ctx.stroke();
+
+    // Ось Y
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(50, 20);
+    ctx.lineTo(50, 350);
+    ctx.stroke();
+
+    // Ось X
+    ctx.beginPath();
+    ctx.moveTo(50, 350);
+    ctx.lineTo(650, 350);
+    ctx.stroke();
+  </script>
+</body>
+</html>
